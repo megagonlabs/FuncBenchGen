@@ -1,7 +1,7 @@
 # FuncBenchGen
 
 Implementation of paper:
-* Seiji Maekawa, Jackson Hassell, Pouya Pezeshkpour, Tom Mitchell, Estevam Hruschka. [*Towards Reliable Benchmarking: A Contamination Free, Controllable Evaluation Framework for Multi-step LLM Function Calling*](https://arxiv.org/abs/xxx)
+* Seiji Maekawa, Jackson Hassell, Pouya Pezeshkpour, Tom Mitchell, Estevam Hruschka. [*Towards Reliable Benchmarking: A Contamination Free, Controllable Evaluation Framework for Multi-step LLM Function Calling*](https://arxiv.org/abs/2509.26553)
 
 <p align="center" width="100%">
 <a ><img src="assets/framework.png" alt="logo" style="width: 100%; min-width: 300px; display: block; margin: auto;"></a>
@@ -23,7 +23,7 @@ Coming soon...
 @misc{maekawa2025distinctive,
   title={Towards Reliable Benchmarking: A Contamination Free, Controllable Evaluation Framework for Multi-step LLM Function Calling},
   author={Seiji Maekawa and Jackson Hassell and Pouya Pezeshkpour and Tom Mitchell and Estevam Hruschka},
-  url={https://arxiv.org/abs/xxx},
+  url={https://arxiv.org/abs/2509.26553},
   year={2025}
 }
 ```
