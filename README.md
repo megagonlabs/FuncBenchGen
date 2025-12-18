@@ -12,12 +12,126 @@ Implementation of paper:
   2. Provides an extensive empirical study across seven open/closed LLMs, showing reasoning-optimized models outperform general ones but degrade sharply with deeper dependencies; “connected” distractors (irrelevant yet type-compatible functions) strongly harm performance; and common failures stem from brittle state/variable tracking despite syntactically valid calls.  ￼
   3. Proposes a lightweight mitigation—explicitly restating known variable values at each step—that requires no model changes and substantially boosts success rates (e.g., GPT-5 from 62.5%→81.3%).
 
+| ID  | OSS Component Name | Modified | Copyright Holder | Upstream Link | License  |
+|-----|----------------------------------|----------|------------------|-----------------------------------------------------------------------------------------------------------|--------------------|
+| 1 | FuncBenchGen | No | Megagon Labs, Inc. | [link](https://github.com/megagonlabs/FuncBenchGen) | BSD 3-Clause License |
 
-## 🔧 FuncBenchGen Setup
-
-Coming soon... 
 
 
+
+## 🛠️ Setup
+The required packages are listed in `requirements.txt`.
+The following setup is based on `conda` to manage the environment; if you do not have `conda` installed, please follow the [official installation instructions](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) if you want to run the code under the same conditions as ours.
+To simulate the environment, on your terminal simply run:
+
+```
+conda create -n funcbenchgen python=3.11
+conda activate funcbenchgen
+pip install -r requirements.txt
+```
+
+---
+## 🚀 Quick Start
+
+### 1. API Key Setup
+This project uses [LiteLLM](https://github.com/BerriAI/litellm) to interface with various LLM providers. Ensure you have the necessary API keys set in your environment:
+
+```bash
+export OPENAI_API_KEY="your-api-key"
+# If using other providers:
+# export GEMINI_API_KEY="your-api-key"
+```
+
+### 2. Run Baseline Experiments
+To run the main evaluation sweep described in the paper:
+
+```bash
+bash scripts/run_funcbenchgen.sh
+```
+This script will generate function-dependency graphs, execute tool-calling loops with the specified models, and save the results in `data/results/`.
+
+### 3. Run Mitigation Experiments
+To test the "explicitly restating known variable values" mitigation:
+
+```bash
+bash scripts/run_mitigation.sh
+```
+
+### 4. Running Individual Experiments
+You can also run `src/funcbenchgen.py` directly for more granular control:
+
+```bash
+python src/funcbenchgen.py run \
+  --model "gpt-5-2025-08-07" \
+  --root_save_dir "./data" \
+  --experiment_name "test_run" \
+  --num_total_nodes 10 \
+  --mcp_start 1 \
+  --mcp_stop 2 \
+  --num_graphs_per_config 1
+```
+
+---
+## 📂 Codebase Overview
+
+The core logic and data structure are organized as follows:
+
+### Source Code (`src/`)
+- **[src/funcbenchgen.py](src/funcbenchgen.py)**: The main entry point. It orchestrates the experiment sweep, handles model interactions via LiteLLM, and manages data persistence.
+- **[src/function_tree.py](src/function_tree.py)**: Contains the `FunctionDependencyTree` class, which generates the synthetic function DAGs with controllable complexity (depth, width, distractors).
+- **[src/evaluator.py](src/evaluator.py)**: Implements the `ToolCallingEvaluator`, which simulates the execution of tool calls and validates the LLM's multi-step reasoning process.
+- **[src/utils.py](src/utils.py)**: Shared utility functions for graph handling, RNG management, and result formatting.
+
+### Execution Scripts (`scripts/`)
+- **[scripts/run_funcbenchgen.sh](scripts/run_funcbenchgen.sh)**: A bash script to automate sweeps over different graph configurations (e.g., varying the number of nodes or critical path length).
+- **[scripts/run_mitigation.sh](scripts/run_mitigation.sh)**: Similar to the baseline script but enables the `repeat_known_variable_values` flag to test the proposed mitigation strategy.
+
+### Generated Graphs and Results (`data/`)
+
+#### 1. Generated Graph Files (`data/graphs/.../*.json`)
+Generated graphs are stored as JSON files containing the DAG structure.
+```json
+{
+  "graph_data": {
+    "nodes": [
+      { "id": "func_soe", "function": { "inputs": ["nsg"], "output": "pngszx", "description": "..." }, "node_type": "core" },
+      ...
+    ],
+    "links": [ { "source": "func_soe", "target": "func_mvo" }, ... ]
+  },
+  "target_node": "func_puf",
+  "target_variable": "dtxyt",
+  "config": { "num_total_nodes": 10, "max_critical_path_length": 1, ... }
+}
+```
+
+#### 2. Result Files (`data/results/.../*.json`)
+Evaluation results include detailed per-trial logs and execution traces.
+```json
+{
+  "model": "gpt-5-2025-08-07",
+  "summary": { "success_rate": 1.0, "avg_calls": 10.0, "num_trials": 1 },
+  "trials": [
+    {
+      "input_prompt": "Using the tools at your disposal, use function(s) to compute and give me the correct value of variable dtxyt...",
+      "call_sequence": [
+        {
+          "order": 1,
+          "function": "func_cdl",
+          "tool_call": "ChatCompletionMessageToolCall(...)",
+          "content": "{'result': 'Variable uflxz = 488.'}",
+          "thought_process": "..."
+        },
+        ...
+      ],
+      "was_correct": true,
+      "target_value": "508"
+    }
+  ]
+}
+```
+
+---
 ## 📚 Citations
 ```bibtex
 @misc{maekawa2025distinctive,

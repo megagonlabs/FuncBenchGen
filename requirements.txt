@@ -1,0 +1,4 @@
+numpy==2.3.0
+networkx==3.5
+fire==0.7.0
+litellm==1.76.0
