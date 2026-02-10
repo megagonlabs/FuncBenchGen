@@ -134,11 +134,13 @@ Evaluation results include detailed per-trial logs and execution traces.
 ---
 ## 📚 Citations
 ```bibtex
-@misc{maekawa2025distinctive,
-  title={Towards Reliable Benchmarking: A Contamination Free, Controllable Evaluation Framework for Multi-step LLM Function Calling},
+@inproceedings{
+  maekawa2026towards,
+  title={Towards Reliable Benchmarking: A Contamination Free, Controllable Evaluation Framework for Multi-step {LLM} Function Calling},
   author={Seiji Maekawa and Jackson Hassell and Pouya Pezeshkpour and Tom Mitchell and Estevam Hruschka},
-  url={https://arxiv.org/abs/2509.26553},
-  year={2025}
+  booktitle={The Fourteenth International Conference on Learning Representations},
+  year={2026},
+  url={https://openreview.net/forum?id=UKYCJixSFt}
 }
 ```
 
